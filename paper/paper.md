@@ -10,15 +10,15 @@ authors:
   - name: Anvika Singhal
     # orcid: TODO
     affiliation: "1, 2"
-  - name: Carlos Castillo-Passi
-    orcid: 0000-0001-6227-0477
-    corresponding: true
-    affiliation: 1
   - name: Charles McGrath
     orcid: 0000-0002-3110-4051
     affiliation: 1
   - name: Daniel B. Ennis
     orcid: 0000-0001-7435-1311
+    affiliation: 1
+  - name: Carlos Castillo-Passi
+    orcid: 0000-0001-6227-0477
+    corresponding: true
     affiliation: 1
 affiliations:
   - name: Department of Radiology, Stanford University, United States
@@ -103,6 +103,6 @@ Verifiable signals of community readiness at the time of writing are: the packag
 
 # Acknowledgements
 
-This work was supported by Google Summer of Code 2026 through The Julia Language and the JuliaHealth organization. We also acknowledge computational and AI tooling support from Google through TPU and Gemini resources.
+This work was supported by Google Summer of Code 2026 through The Julia Language and the JuliaHealth organization. We also acknowledge computational and AI resource support from Google's TPU Research Cloud (TRC) program and the Gemini Academic Program.
 
 # References
