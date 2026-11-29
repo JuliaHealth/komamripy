@@ -39,7 +39,7 @@ pip install komamripy
 
 ## Quick start
 
-The first import downloads Julia and precompiles KomaMRI, which can take a few
+The first attribute access downloads Julia and precompiles KomaMRI, which can take a few
 minutes. Subsequent runs are fast.
 
 ```python
