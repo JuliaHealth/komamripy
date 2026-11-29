@@ -11,11 +11,15 @@ authors:
     # orcid: TODO
     affiliation: "1, 2"
   - name: Carlos Castillo-Passi
-    # orcid: TODO
-    # corresponding: true
+    orcid: 0000-0001-6227-0477
+    corresponding: true
     affiliation: 1
-  # - name: TODO
-  #   affiliation: 3
+  - name: Charles McGrath
+    orcid: 0000-0002-3110-4051
+    affiliation: 1
+  - name: Daniel B. Ennis
+    orcid: 0000-0001-7435-1311
+    affiliation: 1
 affiliations:
   - name: Department of Radiology, Stanford University, United States
     index: 1
