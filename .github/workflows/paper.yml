@@ -23,14 +23,11 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7
 
-      - name: Compile JOSS draft PDF
-        run: |
-          docker run --rm \
-            --volume "${{ github.workspace }}/paper:/data" \
-            --user "$(id -u):$(id -g)" \
-            --env JOURNAL=joss \
-            openjournals/inara:latest \
-            -o pdf paper.md
+      - name: Build draft PDF
+        uses: openjournals/openjournals-draft-action@master
+        with:
+          journal: joss
+          paper-path: paper/paper.md
 
       - name: Upload compiled PDF artifact
         uses: actions/upload-artifact@v4
