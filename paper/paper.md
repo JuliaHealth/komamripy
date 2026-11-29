@@ -99,6 +99,6 @@ Verifiable signals of community readiness at the time of writing are: the packag
 
 # Acknowledgements
 
-This work was supported by Google Summer of Code 2026 through The Julia Language and the JuliaHealth organization. We thank Daniel Ennis and Jakub Mitura for their guidance and support, as well as the JuliaHealth and KomaMRI.jl communities for feedback and upstream reviews. We also acknowledge computational and AI tooling support from Google through TPU and Gemini resources.
+This work was supported by Google Summer of Code 2026 through The Julia Language and the JuliaHealth organization. We also acknowledge computational and AI tooling support from Google through TPU and Gemini resources.
 
 # References
