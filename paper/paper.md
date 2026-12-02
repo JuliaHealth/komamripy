@@ -40,10 +40,10 @@ Magnetic resonance imaging (MRI) scanners acquire data by producing a precisely 
 ```python
 import komamripy as km
 
-km.load_cuda()                         # optional GPU backend
-sys = km.Scanner()                     # scanner hardware limits
-obj = km.brain_phantom2D()             # digital phantom
-seq = km.PulseDesigner.EPI_example()   # pulse sequence
+km.load_cuda()  # optional GPU backend
+sys = km.Scanner()  # scanner hardware limits
+obj = km.brain_phantom2D()  # digital phantom
+seq = km.PulseDesigner.EPI_example()  # pulse sequence
 raw = km.simulate(obj, seq, sys, sim_params={"return_type": "mat"})
 ```
 
