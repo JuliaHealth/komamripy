@@ -57,7 +57,7 @@ Most scientific computing and machine learning in MRI research happens in Python
 - defining custom phantoms directly from NumPy arrays and saving and loading them as `.phantom` files;
 - adding rigid-body motion to a phantom to study motion artifacts.
 
-*[TODO: add concrete research workflows or downstream projects enabled by `komamripy`.]*
+*[TODO: discuss why a Python API is also valuable for AI research and coding agents (broad LLM proficiency in Python, drop-in integration with Python agent loops, PyPulseq, and SigPy, and automated Julia provisioning for closed-loop physics verification), as well as concrete research projects enabled by `komamripy`.]*
 
 # State of the field
 
@@ -95,7 +95,7 @@ Beyond multi-vendor GPU support and Pulseq/ISMRMRD interoperability, being writt
 
 Verifiable signals of community readiness at the time of writing are: the package is developed openly under the JuliaHealth organization and distributed on PyPI with regular tagged releases since development began in June 2026; it is tested on three operating systems; its releases track KomaMRI automatically; and the work has fed back into KomaMRI.jl itself. The precompilation workloads developed for it are merged upstream and benefit all KomaMRI users, and KomaMRI.jl now includes fixes made specifically for `komamripy`, such as correct precision conversion of foreign arrays passed from Python (`PyArray`). `komamripy` also closed the long-standing KomaMRI.jl Python API feature request (issue #68).
 
-*[TODO: expand with PyPI download stats, downstream research usage, tutorials/workshops/abstracts, and upstream KomaMRI.jl PR citations.]*
+*[TODO: expand with concrete adoption already using `komamripy`, notably independent external use in MRFoundry [@Wang:2026] for knowledge-guided agentic MRI research and Kareem Fareed's MRISeqBench for evaluating AI-agent pulse sequence design via Bloch simulation, alongside PyPI download stats and upstream KomaMRI.jl PR references.]*
 
 # AI usage disclosure
 
