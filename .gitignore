@@ -216,3 +216,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# JOSS paper build outputs
+paper/paper.pdf
+paper/paper.jats
+paper/paper.crossref.xml
+paper/jats/
