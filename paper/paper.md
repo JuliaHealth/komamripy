@@ -49,7 +49,7 @@ raw = km.simulate(obj, seq, sys, sim_params={"return_type": "mat"})
 
 # Statement of need
 
-Most scientific computing and machine learning in MRI research happens in Python, with libraries such as NumPy, PyTorch, and JAX, and with MRI-specific tools such as PyPulseq for sequence design [@Ravi:2019] and SigPy for reconstruction [@Ong:2019]. KomaMRI.jl, however, is written entirely for Julia, which before now required Python users to either learn Julia or move data between two independent environments manually.
+Most scientific computing and machine learning in MRI research happens in Python, with libraries such as NumPy, PyTorch, and JAX, and with MRI-specific tools such as PyPulseq for sequence design [@Ravi:2019] and SigPy for reconstruction [@Ong:2019]. KomaMRI.jl, however, is written entirely in Julia, which before now required Python users to either learn Julia or move data between two independent environments manually.
 
 `komamripy` removes this barrier. Its target audience is MRI researchers, pulse-sequence developers, and others who work primarily with Python and want GPU-accelerated, Pulseq-compatible Bloch simulation integrated into their existing workflows. Typical uses as demonstrated by the bundled examples are:
 
