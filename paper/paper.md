@@ -57,7 +57,7 @@ Most scientific computing and machine learning in MRI research happens in Python
 - defining custom phantoms directly from NumPy arrays and saving and loading them as `.phantom` files;
 - adding rigid-body motion to a phantom to study motion artifacts.
 
-*[TODO: discuss why a Python API is also valuable for AI research and coding agents (broad LLM proficiency in Python, drop-in integration with Python agent loops, PyPulseq, and SigPy, and automated Julia provisioning for closed-loop physics verification), as well as concrete research projects enabled by `komamripy`.]*
+Python is also the working language of emerging AI agents for MRI research. Agent frameworks such as Agent4MR [@Zaiss:2026] and MRFoundry [@Wang:2026] generate pulse sequences in Python with PyPulseq and check them against simulation and depend on a reliable simulator they can call directly. In one MRFoundry example, the researcher had the agent replace a simulator it had written itself with KomaMRI [@Wang:2026]. Since `komamripy` installs with `pip` and provisions Julia and KomaMRI automatically, an agent working in a Python environment can add GPU-accelerated Bloch simulation of the sequences it writes, and pass the results to Python tools such as SigPy, without setting up a separate Julia toolchain.
 
 # State of the field
 
