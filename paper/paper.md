@@ -57,7 +57,7 @@ Most scientific computing and machine learning in MRI research happens in Python
 - defining custom phantoms directly from NumPy arrays and saving and loading them as `.phantom` files;
 - adding rigid-body motion to a phantom to study motion artifacts.
 
-Python is also the working language of emerging AI agents for MRI research. Code-generating LLMs also default strongly to Python [@Twist:2026]. Agent frameworks such as Agent4MR [@Zaiss:2026] and MRFoundry [@Wang:2026] generate pulse sequences in Python with PyPulseq and check them against simulation and depend on a reliable simulator they can call directly. In one MRFoundry example, the researcher had the agent replace a simulator it had written itself with KomaMRI [@Wang:2026]. Since `komamripy` installs with `pip` and provisions Julia and KomaMRI automatically, an agent working in a Python environment can add GPU-accelerated Bloch simulation of the sequences it writes, and pass the results to Python tools such as SigPy, without setting up a separate Julia toolchain.
+Python is the working language of emerging AI agents for MRI research. Code-generating LLMs also default strongly to Python [@Twist:2026]. Agent frameworks such as Agent4MR [@Zaiss:2026] and MRFoundry [@Wang:2026] generate pulse sequences in Python with PyPulseq and check them against simulation and depend on a reliable simulator they can call directly. In one MRFoundry example, the researcher had the agent replace a simulator it had written itself with KomaMRI [@Wang:2026]. Since `komamripy` installs with `pip` and provisions Julia and KomaMRI automatically, an agent working in a Python environment can add GPU-accelerated Bloch simulation of the sequences it writes, and pass the results to Python tools such as SigPy, without setting up a separate Julia toolchain.
 
 # State of the field
 
@@ -97,7 +97,7 @@ Verifiable signals of community readiness at the time of writing are: the packag
 
 # AI usage disclosure
 
-AI tools were used for minor editorial support and language polishing during the preparation of this manuscript. Anthropic's Claude (Opus 5.5) and OpenAI's ChatGPT (Sol 6.1 xhigh) were used for limited design, code, and bug fixes. All software-related aspects, including the source code, development, design, testing, and validation, were verified by human developers.
+AI tools were used for editorial support and revision during the preparation of this manuscript. Anthropic's Claude (Opus 5.5) and OpenAI's ChatGPT (Sol 6.1 xhigh) were used for limited design, code, and bug fixes. The authors reviewed, revised, and validated all AI-assisted content in the manuscript and software, checked every reference against its original source, and made all design and architectural decisions.
 
 # Acknowledgements
 
