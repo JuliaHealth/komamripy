@@ -97,7 +97,7 @@ Verifiable signals of community readiness at the time of writing are: the packag
 
 # AI usage disclosure
 
-*[TODO: disclose any generative AI tools used during software development, documentation, or manuscript preparation, or explicitly state that none were used.]*
+AI tools were used for minor editorial support and language polishing during the preparation of this manuscript. Anthropic's Claude (Opus 5.5) and OpenAI's ChatGPT (Sol 6.1 xhigh) were used for limited design, code, and bug fixes. All software-related aspects, including the source code, development, design, testing, and validation, were verified by human developers.
 
 # Acknowledgements
 
