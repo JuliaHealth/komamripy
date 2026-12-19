@@ -8,7 +8,7 @@ tags:
   - Bloch simulation
 authors:
   - name: Anvika Singhal
-    # orcid: TODO
+    orcid: 0009-0009-6590-1890
     affiliation: "1, 2"
   - name: Charles McGrath
     orcid: 0000-0002-3110-4051
@@ -75,15 +75,13 @@ Beyond multi-vendor GPU support and Pulseq/ISMRMRD interoperability, being writt
 
 **Lazy Julia session.** Importing `komamripy` does not start Julia. The Julia runtime and KomaMRI are loaded on the first real attribute access and then cached, so tools that only import the package (e.g., test collection or documentation builds) avoid Julia start-up cost.
 
-**Reproducible, automatically tracked dependencies.** A bundled `juliapkg.json` pins Julia to the 1.10 long-term-support series and pins exact versions of the KomaMRI packages; `juliacall` reads this file and provisions everything on first use. Pinning Julia resolved CI failures on some platforms when `juliacall` picked up a pre-installed Julia. Exact pins mean that each `komamripy` release corresponds to one tested set of KomaMRI versions. To keep pace with upstream releases, a weekly workflow uses Julia's package resolver to check for newer compatible KomaMRI versions; if any are found, it opens a pull request that merges automatically when continuous integration (CI) passes, which in turn tags a release and publishes it to PyPI.
-
-*[TODO: elaborate briefly on the rationale for exact package pins if desired.]*
+**Reproducible, automatically tracked dependencies.** A bundled `juliapkg.json` pins Julia to the 1.11 release series and pins exact versions of the KomaMRI packages; `juliacall` reads this file and provisions everything on first use. Pinning Julia resolved CI failures on some platforms when `juliacall` picked up a pre-installed Julia. Exact pins mean that each `komamripy` release corresponds to one tested set of KomaMRI versions. To keep pace with upstream releases, a weekly workflow uses Julia's package resolver to check for newer compatible KomaMRI versions; if any are found, it opens a pull request that merges automatically when continuous integration (CI) passes, which in turn tags a release and publishes it to PyPI.
 
 **On-demand GPU backends.** Rather than pinning every vendor GPU package in `juliapkg.json`, helper functions (`load_cuda`, `load_metal`, `load_amdgpu`, `load_oneapi`) install the requested Julia backend on first use via `Pkg.add` and load it into the active session, keeping CPU-only installations lightweight.
 
 **Reducing first-use latency upstream.** A fresh Julia session compiles each function on its first call, which for KomaMRI can take tens of seconds and is especially noticeable from Python, where every new process starts a new Julia session. As part of this work we added PrecompileTools.jl [@PrecompileTools] workloads to KomaMRI.jl's `KomaMRIBase`, `KomaMRICore`, and `KomaMRIFiles` subpackages, covering scanner, phantom, and sequence construction, simulation, and Pulseq and phantom file input/output, and subsequently added workloads for CUDA, AMDGPU, and Metal GPU extensions (guarded on Julia $\ge$ 1.11 where persistent GPU compiler caching is supported).
 
-*[TODO: insert measured benchmark numbers, hardware, OS, versions compared (CPU: komamripy v0.0.6 vs v0.0.7; GPU: v0.0.9 vs v0.0.10), method (10 functions run 10 times in fresh Python subprocesses), and reconcile Julia 1.10 pin vs Julia >= 1.11 GPU precompilation guard.]*
+*[TODO: insert measured benchmark numbers, hardware, OS, versions compared (CPU: komamripy v0.0.6 vs v0.0.7; GPU: v0.0.9 vs v0.0.10), method (10 functions run 10 times in fresh Python subprocesses).]*
 
 \autoref{fig:precompile} shows the effect on cold-start times when calling KomaMRI from Python.
 
