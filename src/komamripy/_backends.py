@@ -12,33 +12,29 @@ Once a backend is loaded, KomaMRI.jl automatically uses it with gpu=true by defa
 from ._session import get_julia
 
 
+def _load_backend(package: str) -> None:
+    """Install (if needed) and load a Julia GPU backend package."""
+    jl = get_julia()
+    if jl.Base.find_package(package) is None:
+        jl.seval(f'import Pkg; Pkg.add("{package}")')
+    jl.seval(f"using {package}")
+
+
 def load_cuda() -> None:
     """Load CUDA backend: using CUDA"""
-    jl = get_julia()
-    if jl.Base.find_package("CUDA") is None:
-        jl.seval('import Pkg; Pkg.add("CUDA")')
-    jl.seval("using CUDA")
+    _load_backend("CUDA")
 
 
 def load_metal() -> None:
     """Load Metal backend: using Metal"""
-    jl = get_julia()
-    if jl.Base.find_package("Metal") is None:
-        jl.seval('import Pkg; Pkg.add("Metal")')
-    jl.seval("using Metal")
+    _load_backend("Metal")
 
 
 def load_amdgpu() -> None:
     """Load AMDGPU backend: using AMDGPU"""
-    jl = get_julia()
-    if jl.Base.find_package("AMDGPU") is None:
-        jl.seval('import Pkg; Pkg.add("AMDGPU")')
-    jl.seval("using AMDGPU")
+    _load_backend("AMDGPU")
 
 
 def load_oneapi() -> None:
     """Load oneAPI backend: using oneAPI (experimental)"""
-    jl = get_julia()
-    if jl.Base.find_package("oneAPI") is None:
-        jl.seval('import Pkg; Pkg.add("oneAPI")')
-    jl.seval("using oneAPI")
+    _load_backend("oneAPI")
