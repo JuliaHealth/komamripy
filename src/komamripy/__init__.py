@@ -39,10 +39,25 @@ GPU backends can be loaded with:
 Once a backend is loaded, gpu=true is used by default in simulations.
 """
 
+from importlib.metadata import PackageNotFoundError, version
+
+from . import _session
 from ._backends import load_amdgpu, load_cuda, load_metal, load_oneapi
 from ._session import get_julia
 
-__all__ = ["load_cuda", "load_metal", "load_amdgpu", "load_oneapi"]
+try:
+    __version__ = version("komamripy")
+except PackageNotFoundError:
+    __version__ = "0.0.0.dev0"
+
+__all__ = [
+    "__version__",
+    "get_julia",
+    "load_cuda",
+    "load_metal",
+    "load_amdgpu",
+    "load_oneapi",
+]
 
 _JULIA_MODULE_ALIASES = {
     "base": "KomaMRIBase",
@@ -50,6 +65,15 @@ _JULIA_MODULE_ALIASES = {
     "files": "KomaMRIFiles",
     "plots": "KomaMRIPlots",
 }
+
+
+def __dir__() -> list[str]:
+    """Return module attributes without triggering lazy Julia startup."""
+    attrs = set(__all__) | set(_JULIA_MODULE_ALIASES)
+    if _session._session is not None:
+        jl = _session._session
+        attrs.update(str(name) for name in jl.Base.names(jl.KomaMRI))
+    return sorted(attrs)
 
 
 def __getattr__(name):
