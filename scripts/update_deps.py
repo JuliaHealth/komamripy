@@ -1,35 +1,36 @@
 """Resolve KomaMRI dependencies and update juliapkg.json and pyproject.toml."""
 
+import argparse
+import copy
 import json
 import re
 import subprocess
 import sys
 from pathlib import Path
 
+_VERSION_LINE_RE = re.compile(r'^(version\s*=\s*")(\d+)\.(\d+)\.(\d+)(")', re.MULTILINE)
 
-def resolve_julia_versions():
-    """Resolve KomaMRI package versions using Julia.
+
+def resolve_julia_versions(pkg_names: list[str]) -> dict[str, str]:
+    """Resolve package versions from the Julia General registry.
+
+    Args:
+        pkg_names: Julia package names to resolve.
 
     Returns:
-        Dict mapping package names to version strings.
+        Dict mapping package names to resolved version strings.
     """
-
-    julia_code = """
+    names_literal = json.dumps(pkg_names)
+    julia_code = f"""
 import Pkg
-names = [
-    "KomaMRI",
-    "KomaMRIBase",
-    "KomaMRICore",
-    "KomaMRIFiles",
-    "KomaMRIPlots",
-]
+names = {names_literal}
 Pkg.Registry.update()
 Pkg.activate(; temp=true)
 Pkg.add(names)
 
 resolved = Dict(pkg.name => pkg.version for pkg in values(Pkg.dependencies()))
 for name in names
-    println(name, '\t', resolved[name])
+    println(name, '\\t', resolved[name])
 end
 """
 
@@ -40,12 +41,6 @@ end
             text=True,
             timeout=600,
         )
-
-        if result.returncode != 0:
-            print(f"Julia resolution failed:\n{result.stderr}", file=sys.stderr)
-            sys.exit(1)
-
-        return dict(line.split("\t", 1) for line in result.stdout.splitlines())
     except FileNotFoundError:
         print("Error: Julia not found. Install Julia.", file=sys.stderr)
         sys.exit(1)
@@ -53,55 +48,59 @@ end
         print("Error: Julia resolution timed out (10 min).", file=sys.stderr)
         sys.exit(1)
 
+    if result.returncode != 0:
+        print(f"Julia resolution failed:\n{result.stderr}", file=sys.stderr)
+        sys.exit(1)
 
-def compare_versions(current, resolved):
-    """Compare current and resolved versions.
+    return dict(
+        line.split("\t", 1) for line in result.stdout.splitlines() if "\t" in line
+    )
+
+
+def compute_version_updates(
+    current: dict, resolved: dict[str, str]
+) -> tuple[dict, list[str]]:
+    """Compute updated juliapkg metadata and human-readable change descriptions.
+
+    Args:
+        current: Parsed contents of ``juliapkg.json``.
+        resolved: Mapping from package name to resolved version string.
 
     Returns:
-        (changes_list, updated_bool, new_python_version)
+        Tuple of ``(updated_juliapkg, changes)`` without mutating ``current``.
     """
-    changes = []
-    updated = False
+    updated = copy.deepcopy(current)
+    changes: list[str] = []
 
-    pkg_names = [
-        "KomaMRI",
-        "KomaMRIBase",
-        "KomaMRICore",
-        "KomaMRIFiles",
-        "KomaMRIPlots",
-    ]
-    for pkg in pkg_names:
-        old_version = current["packages"][pkg]["version"].lstrip("=")
+    for pkg, meta in updated["packages"].items():
+        old_version = meta["version"].lstrip("=")
         new_version = resolved[pkg]
-
         if old_version != new_version:
-            updated = True
             changes.append(f"{pkg}: {old_version} → {new_version}")
-            current["packages"][pkg]["version"] = f"={new_version}"
+            meta["version"] = f"={new_version}"
 
-    # Bump Python patch version if anything changed
-    new_python_version = None
-    if updated:
-        pyproject_path = Path("pyproject.toml")
-        with open(pyproject_path) as f:
-            content = f.read()
-
-        match = re.search(r'version = "(\d+)\.(\d+)\.(\d+)"', content)
-        if match:
-            major, minor, patch = match.groups()
-            new_python_version = f"{major}.{minor}.{int(patch) + 1}"
-            content = re.sub(
-                r'version = "\d+\.\d+\.\d+"',
-                f'version = "{new_python_version}"',
-                content,
-            )
-            with open(pyproject_path, "w") as f:
-                f.write(content)
-
-    return changes, updated, new_python_version
+    return updated, changes
 
 
-def format_pr_body(changes):
+def bump_pyproject_version(pyproject_path: Path) -> str | None:
+    """Increment the patch component of the project version in ``pyproject.toml``.
+
+    Returns:
+        The new version string, or ``None`` if no version field was matched.
+    """
+    content = pyproject_path.read_text(encoding="utf-8")
+    match = _VERSION_LINE_RE.search(content)
+    if not match:
+        return None
+
+    prefix, major, minor, patch, suffix = match.groups()
+    new_version = f"{major}.{minor}.{int(patch) + 1}"
+    updated = _VERSION_LINE_RE.sub(rf"{prefix}{new_version}{suffix}", content, count=1)
+    pyproject_path.write_text(updated, encoding="utf-8")
+    return new_version
+
+
+def format_pr_body(changes: list[str]) -> str:
     """Format dependency changes for the automated pull request."""
     lines = ["## Version Changes", ""]
     for change in changes:
@@ -110,28 +109,34 @@ def format_pr_body(changes):
     return "\n".join(lines)
 
 
-def main():
-    # Read current juliapkg.json
+def main(argv: list[str] | None = None) -> int:
+    """CLI entry point for resolving and applying KomaMRI dependency updates."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Print planned version changes without modifying any files.",
+    )
+    args = parser.parse_args(argv)
+
     juliapkg_path = Path("src/komamripy/juliapkg.json")
-    with open(juliapkg_path) as f:
-        current = json.load(f)
+    pyproject_path = Path("pyproject.toml")
 
-    # Resolve Julia versions
-    resolved = resolve_julia_versions()
+    current = json.loads(juliapkg_path.read_text(encoding="utf-8"))
+    pkg_names = list(current["packages"].keys())
+    resolved = resolve_julia_versions(pkg_names)
 
-    # Compare and update
-    changes, updated, new_python_version = compare_versions(current, resolved)
-
-    if not updated:
+    updated_juliapkg, changes = compute_version_updates(current, resolved)
+    if not changes:
         return 0
 
-    # Write updated juliapkg.json
-    with open(juliapkg_path, "w") as f:
-        json.dump(current, f, indent=2)
-        f.write("\n")  # Add newline at end
+    if not args.dry_run:
+        juliapkg_path.write_text(
+            json.dumps(updated_juliapkg, indent=2) + "\n", encoding="utf-8"
+        )
+        bump_pyproject_version(pyproject_path)
 
     print(format_pr_body(changes))
-
     return 0
 
 
